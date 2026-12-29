@@ -20,7 +20,8 @@ First public release: seven APKs (launcher, Settings, Browser, Store, Keyboard, 
 - **Vellum Apps** (`vellum-apps`): working Notes (yellow-pad notes stored locally), Calculator (immediate-execution math), Calendar (month grid with local events) and Compass (real rotation-vector or accelerometer + magnetometer reading, explicit no-sensor state).
 - **Vellum Extras** (`vellum-extras`, optional separate APK): Vellum Bird (original arcade game, procedural art), Vellum Video (PeerTube search browser via Sepia Search) and Weather (live Open-Meteo forecast with city search). No background services or scheduled jobs; does not raise launcher idle cost.
 - **Calendar:** short month title in the current year so "December" fits between the arrows.
-- Documentation, screenshots, issue/PR templates, CI and release workflows.
+- Documentation, screenshots, issue/PR templates, CI and release workflows (GitHub Actions builds the signed APKs and publishes the GitHub Release on `v*` tags).
+- Release APKs verified: downloaded from the release, checksum-checked, same signing certificate across all seven, installed fresh on Waydroid with the release launcher and Settings sharing settings through the signature-protected provider.
 
 ### Known limitations
 

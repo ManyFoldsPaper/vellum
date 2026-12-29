@@ -65,6 +65,13 @@ Screenshots: `adb exec-out screencap -p > shot.png`. Input events use virtual-di
 | Weather: live Open-Meteo geocoding + forecast | ✅ implemented; final on-device check pending |
 | Vellum Video: Sepia Search API results and WebView playback page | ✅ implemented; final on-device check pending |
 
+### Release APK check (Waydroid, Android 13)
+
+- Downloaded all seven APKs and `SHA256SUMS` from the published `v1.0.0` GitHub Release; `sha256sum -c SHA256SUMS` passed for all seven.
+- `apksigner verify --print-certs` reported the same certificate (SHA-256 `5434009a3d8eac8c6eac6bed3a60f7a621588bf55af3f13f1564ecbf4b92021c`) for every APK.
+- Uninstalled the debug builds, installed the seven release APKs fresh, launched Vellum: lock screen rendered, slide-to-unlock reached Home, the built-in icons (Settings, Store, Notes, Calculator, Calendar, Compass, Keyboard, Extras, Browser) were present, and Settings displayed the launcher's live values through the signature-protected provider ("Droplets", "Gloss on", "Automatic", "On", "Not required", "Vellum Keyboard", "Google", "F-Droid catalog").
+- The GitHub Actions CI (debug build of all seven modules) and Release workflows both completed successfully.
+
 Columns marked "pending" in `PROJECT_STATUS.md` are not claimed as verified.
 
 ## What is compile-verified only

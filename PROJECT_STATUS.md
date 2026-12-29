@@ -17,7 +17,7 @@ _Last updated: 2026-12-29 (v1.0.0 release)_
 | Vellum Apps | ✅ Implemented; Calculator, Notes (save + list + reopen), Calendar (month grid, add-event prompt 2-step, saved event shown), Compass ("No magnetometer detected") verified on Waydroid |
 | Vellum Extras | ✅ Implemented (optional APK); hub, live Weather (Open-Meteo), Vellum Video (Sepia Search "Music" → 24 results), Vellum Bird verified on Waydroid |
 | Test environment | Waydroid — Android 13 (API 33), x86_64, 1920×1040 @ 225 dpi, multi-window mode, no Play services |
-| Distribution | ✅ Public GitHub repository `ManyFoldsPaper/vellum`, tag `v1.0.0`, GitHub Release with signed APKs + `SHA256SUMS` |
+| Distribution | ✅ Public repo [ManyFoldsPaper/vellum](https://github.com/ManyFoldsPaper/vellum); CI and tagged Release workflows green; [v1.0.0 release](https://github.com/ManyFoldsPaper/vellum/releases/tag/v1.0.0) published by GitHub Actions with 7 signed APKs + `SHA256SUMS` (assets downloaded, checksums and certificate verified) |
 
 Nothing in this table claims compatibility with devices or OS versions that were not tested. The only runtime target exercised is Waydroid on Android 13. Target/compile SDK is 35.
 
@@ -76,7 +76,10 @@ Nothing in this table claims compatibility with devices or OS versions that were
 | Weather: live Open-Meteo result for London — 11°, Clear, H 12° / L 7°, humidity 79%, wind 16 km/h, 6-day forecast, attribution footer | ✅ observed (fresh screenshot) |
 | Vellum Video: home page and "Music" chip → 24 results from Sepia Search with thumbnails, titles, channels, duration and views | ✅ observed (fresh screenshot) |
 | Vellum Bird: renders procedural scene, plays, HUD score, best score | ✅ observed in an earlier pass (not re-captured after PC restart) |
-| Signed release APKs | ✅ built; `apksigner verify` passed for all seven |
+| Signed release APKs | ✅ built locally and by the GitHub Actions Release workflow; `apksigner verify` passed for all seven |
+| Release APKs from the GitHub Release | ✅ downloaded from the published release, `sha256sum -c SHA256SUMS` OK, all seven carry certificate SHA-256 `5434009a…`; all uninstalled cleanly and the seven **release-signed** APKs installed fresh on Waydroid |
+| Release launcher fresh install | ✅ lock screen renders, slide-to-unlock reaches Home, reconcile populated the built-in icons (Notes, Calculator, Calendar, Compass, Keyboard, Extras, Store, Browser) plus dock |
+| Release Settings ↔ launcher provider (signature parity) | ✅ on the fresh release install, Settings shows the launcher's values ("Droplets", "Gloss on", "Automatic", "On", "Not required", "Vellum Keyboard", "Google", "F-Droid catalog"), confirming the signature-protected provider works across the release APKs |
 
 ## Not yet verified on-device (code complete, compile-verified only)
 
@@ -87,7 +90,6 @@ Nothing in this table claims compatibility with devices or OS versions that were
 - Keyboard: AZERTY/QWERTZ switching, shift/caps toggles, delete repeat, long-press paste/popups, landscape sizing, setup switches.
 - Vellum Apps: Compass with a real magnetometer (none on Waydroid), Calendar event deletion/persistence beyond the current install, Notes editing existing notes.
 - Extras: Vellum Bird on the final build, Vellum Video tapping a result to play it on the host PeerTube instance.
-- Release-signed APKs installed together on a device (signature parity is guaranteed by using one keystore and checked via `apksigner`).
 
 ## Known issues / notes found during testing
 
@@ -113,10 +115,13 @@ Nothing in this table claims compatibility with devices or OS versions that were
 - [x] Decide licence (GPL-3.0) and third-party notices.
 - [x] Build all seven release APKs with the project keystore; verify with `apksigner verify`.
 - [x] Stage APKs with versioned names and generate `SHA256SUMS`.
-- [x] Add CI (debug) and Release (tag) GitHub Actions workflows; configure signing secrets.
-- [x] Create public GitHub repository `ManyFoldsPaper/vellum`, push `main`.
-- [x] Tag `v1.0.0` and publish release with APKs, checksums and release notes.
-- [x] Verify assets download from the release page; update this status file with final results.
+- [x] Add CI (debug) and Release (tag) GitHub Actions workflows; configure signing secrets (`VELLUM_KEYSTORE_BASE64`, `VELLUM_STORE_PASSWORD`).
+- [x] Create public GitHub repository `ManyFoldsPaper/vellum`, push `main` (188 files, commit `34f0b2a`; workflow fix in `043e9f7`).
+- [x] Tag `v1.0.0` and publish release with APKs, checksums and release notes (published by the Release workflow, run 52462867847, conclusion success).
+- [x] Verify assets download from the release page (`gh release download v1.0.0`), `sha256sum -c` OK, `apksigner` certificate identical across all seven, and fresh-install smoke test of the release APKs on Waydroid.
+- [x] Update this status file with final results.
+
+> Note: the local `dist/` APKs and the CI-built release APKs are the same source and signing key but not byte-identical (ZIP timestamps), so their `SHA256SUMS` differ. Use the `SHA256SUMS` attached to the GitHub Release for the published files.
 
 ## Next actions (if work continues)
 
