@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+def ksPass = System.getenv('VELLUM_STORE_PASSWORD') ?: 'vellum2010'
+android {
+    namespace 'com.vellum.extras'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.vellum.extras'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+    signingConfigs {
+        release {
+            storeFile rootProject.file('keystore/vellum.jks')
+            storePassword ksPass
+            keyAlias 'vellum'
+            keyPassword ksPass
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    kotlinOptions { jvmTarget = '17' }
+}
+dependencies {
+    implementation project(':design')
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+}

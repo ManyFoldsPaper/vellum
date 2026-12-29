@@ -1,0 +1,51 @@
+name: Feature request
+description: Suggest an improvement or a missing iOS 4-era touch
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Vellum aims to stay lightweight (pure Android framework, no AndroidX/Compose/Material) and honest about platform limits. Requests that fit those constraints are much more likely to be accepted.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe what you are trying to do and why the current behaviour is not enough.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behaviour
+      description: What should Vellum do? If it relates to iOS 4, describe the visual/behavioural idea without copying Apple assets or code.
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app does this affect?
+      multiple: true
+      options:
+        - Vellum launcher (Home)
+        - Lock screen / passcode
+        - Quick Access
+        - Spotlight
+        - Vellum Settings
+        - Vellum Browser
+        - Vellum Store
+        - Vellum Keyboard
+        - Design system
+        - Build / packaging / docs
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Platform or design constraints
+      description: Optional. For example "requires root", "can't work on Android 13 without WRITE_SETTINGS", or "would add a dependency".
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to help implement or test this.
+        - label: I have checked that this does not require copying Apple proprietary assets or code.

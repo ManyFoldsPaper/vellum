@@ -1,0 +1,88 @@
+name: Bug report
+description: Report something that is broken or does not look right in Vellum
+title: "[Bug]: "
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve Vellum. Please do not include personal data, passcodes, or security-sensitive details in this issue. For security problems, follow SECURITY.md instead.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before filing
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I am running a release APK (or state the commit/version I built below).
+          required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Which app?
+      multiple: true
+      options:
+        - Vellum launcher (Home)
+        - Lock screen / passcode
+        - Quick Access
+        - Spotlight
+        - Vellum Settings
+        - Vellum Browser
+        - Vellum Store
+        - Vellum Keyboard
+        - Build / packaging
+        - Documentation
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Vellum version
+      placeholder: "1.0.0 (or commit hash)"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device / OS / runtime
+      description: Phone or tablet model, Android version, and whether it is a physical device, emulator, or Waydroid.
+      placeholder: "e.g. Pixel 6, Android 14; or Waydroid Android 13 x86_64"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Describe the actual behaviour, including any on-screen message or toast.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Tap ...
+        3. See ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshots or logcat
+      description: Optional. Screenshots help a lot for visual issues. For logcat, filter to the relevant package and avoid sharing personal data.
+      render: text
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it?
+      options:
+        - GitHub release APKs
+        - Built from source
+        - Other (describe above)

@@ -1,0 +1,29 @@
+# Gradle / build output
+.gradle/
+.kotlin/
+build/
+*/build/
+local.properties
+*.iml
+.idea/
+captures/
+
+# Signing material — never commit private keys or passwords
+keystore/
+*.jks
+*.keystore
+*.p12
+
+# Local release staging
+dist/
+
+# Reference recordings (third-party visual reference, not part of the project)
+screen-*.mp4
+*.mp4
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Reference images supplied locally (third-party visual references, not redistributed)
+Referance images/

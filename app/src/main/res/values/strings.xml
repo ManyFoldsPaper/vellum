@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Vellum</string>
+    <string name="badge_service">Vellum notification badges</string>
+</resources>

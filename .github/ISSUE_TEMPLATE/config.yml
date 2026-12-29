@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/ManyFoldsPaper/vellum/security/advisories/new
+    about: Please report security issues privately, not as public issues.
+  - name: Questions and setup help
+    url: https://github.com/ManyFoldsPaper/vellum/discussions
+    about: Ask questions, share screenshots, or discuss setup here if Discussions are enabled.
+  - name: Install, build and usage docs
+    url: https://github.com/ManyFoldsPaper/vellum/tree/main/docs
+    about: Read the documentation first — it covers setup, limitations and known requirements.
